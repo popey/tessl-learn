@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 1 — Skills in 30 minutes — Tessl Learn</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="preview-ribbon">PREVIEW</div>
+
+<header class="site-header">
+  <a href="/" class="site-logo" aria-label="Tessl Learn home">
+    <svg width="90" height="22" viewBox="0 0 90 22" xmlns="http://www.w3.org/2000/svg">
+      <text x="0" y="17" font-family="'Atkinson Hyperlegible Next',system-ui,sans-serif" font-size="18" font-weight="700" fill="#fafafa" letter-spacing="-0.5">tessl</text>
+      <text x="50" y="17" font-family="'Atkinson Hyperlegible Next',system-ui,sans-serif" font-size="12" font-weight="400" fill="#04dd7c">learn</text>
+    </svg>
+  </a>
+  <nav class="site-nav">
+    <a href="https://docs.tessl.io" target="_blank" rel="noopener">Docs</a>
+    <a href="https://tessl.io" target="_blank" rel="noopener">tessl.io</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Toggle menu">&#9776;</button>
+</header>
+
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-inner">
+    <div class="sidebar-brand">
+      <span class="sidebar-title">Agent Skills Curriculum</span>
+      <span class="sidebar-sub">Five modules, one through-line.</span>
+    </div>
+    <div class="sidebar-modules">
+      <div class="sidebar-label">Core track</div>
+      
+      <a href="/m1/" class="nav-module active" data-module="m1">
+        <span class="mod-num">1</span>
+        <span class="mod-title">Skills in 30 minutes</span>
+        <span class="mod-status" id="status-m1"></span>
+      </a>
+      <a href="/m2/" class="nav-module" data-module="m2">
+        <span class="mod-num">2</span>
+        <span class="mod-title">Writing your first skill</span>
+        <span class="mod-status" id="status-m2"></span>
+      </a>
+      <a href="/m3/" class="nav-module" data-module="m3">
+        <span class="mod-num">3</span>
+        <span class="mod-title">Evals and scenarios</span>
+        <span class="mod-status" id="status-m3"></span>
+      </a>
+      <a href="/m4/" class="nav-module" data-module="m4">
+        <span class="mod-num">4</span>
+        <span class="mod-title">Skills library</span>
+        <span class="mod-status" id="status-m4"></span>
+      </a>
+      <a href="/m5/" class="nav-module" data-module="m5">
+        <span class="mod-num">5</span>
+        <span class="mod-title">Rolling out to a team</span>
+        <span class="mod-status" id="status-m5"></span>
+      </a>
+    </div>
+    <div class="sidebar-footer">
+      <a href="https://docs.tessl.io" target="_blank" rel="noopener">docs.tessl.io ↗</a>
+    </div>
+  </div>
+</nav>
+<main class="content" id="content">
+  
+<article class="module-body">
+  <div class="module-eyebrow">Module 1</div>
+  <h1>Module 1 — Skills in 30 minutes</h1>
+  <div class="module-meta"><span class="meta-tag">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      30 min
+    </span><span class="meta-tag">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      developer
+    </span></div><div class="ships-box">
+      <span class="ships-label">What you keep</span>
+      <span class="ships-value">A <code>commit-conventions</code> skill you install into your coding agent.</span>
+    </div><div class="install-box">
+      <span class="install-label">Install</span>
+      <code class="install-cmd">tessl install learn/01-skills-in-30-minutes</code>
+    </div>
+  <div class="module-prose">
+    <p>You&#39;ve probably heard people talk about <em>skills</em> for coding agents. This module is the 30-minute version of finding out what they actually are.</p>
+<p>The short answer: a <strong>skill</strong> is a small, named, versioned bundle of instructions and supporting context that a coding agent loads on demand to do one specific job well. Think of it as a tightly-scoped expert your agent can summon when it spots a relevant task. In this module you install one, run it, and see what changes about your agent&#39;s behaviour.</p>
+<h2>What you&#39;ll build</h2>
+<p>By the end of this module you&#39;ll have:</p>
+<ul>
+<li>The <code>learn/01-skills-in-30-minutes</code> skill installed in a repo of your choice.</li>
+<li>A working understanding of where the skill lives on disk and how the agent finds it.</li>
+<li>Your first agent interaction that visibly <em>uses</em> the skill — a generated commit message that follows Conventional Commits, drawn from a real diff.</li>
+</ul>
+<h2>What a skill actually is</h2>
+<p>A skill is three things stitched together:</p>
+<ol>
+<li><strong>A <code>SKILL.md</code> file</strong> — markdown with frontmatter. The frontmatter tells the agent <em>when</em> to load the skill (the <code>description</code> field). The body tells it <em>how</em> to do the job. This file is the contract.</li>
+<li><strong>Optional supporting files</strong> — examples, helper scripts, reference data, sub-skill bundles. Anything the SKILL.md references.</li>
+<li><strong>A package wrapper</strong> — in Tessl this is called a <em>tile</em>. The tile gives the skill a name (<code>workspace/tile-name</code>), a version, and a place in the registry so anyone can install it.</li>
+</ol>
+<p>That&#39;s it. No magic, no service running in the background. The agent reads SKILL.md when its <code>description</code> matches the work in front of it, follows the instructions, and produces output. Versioning, distribution, and quality signals sit around the skill, not inside it.</p>
+<blockquote>
+<p><strong>The mental model.</strong> Think of skills as the agent equivalent of small, well-tested libraries: each one does one thing, and your agent picks the right one for the job at hand.</p>
+</blockquote>
+<h2>Prerequisites</h2>
+<p>You need three things on your machine:</p>
+<ul>
+<li>A coding agent. Module examples assume <strong>Claude Code</strong> or <strong>Cursor</strong>, but skills are agent-agnostic — Codex and Gemini work too.</li>
+<li>The <strong>Tessl CLI</strong>. Install with <code>curl -fsSL https://tessl.io/install.sh | sh</code>, then run <code>tessl login</code>.</li>
+<li>A repository to install into. Any git repo will do. Spin up an empty one if you&#39;d rather start clean:</li>
+</ul>
+<pre><code class="hljs language-bash"><span class="hljs-built_in">mkdir</span> try-skills &amp;&amp; <span class="hljs-built_in">cd</span> try-skills
+git init
+</code></pre><p>If you haven&#39;t initialised Tessl in this repo yet, do that now. It writes a <code>tessl.json</code> manifest and configures your agent&#39;s MCP integration:</p>
+<pre><code class="hljs language-bash">tessl init --agent claude-code
+<span class="hljs-comment"># or: tessl init --agent cursor</span>
+</code></pre><h2>Step-by-step</h2>
+<h3>1. Install the skill</h3>
+<pre><code class="hljs language-bash">tessl install learn/01-skills-in-30-minutes
+</code></pre><p>You&#39;ll see something like:</p>
+<pre><code>✓ Resolved learn/[email protected]
+✓ Installed to .tessl/tiles/learn/01-skills-in-30-minutes/
+✓ Updated tessl.json
+✓ Synced to .claude/skills/commit-conventions/
+</code></pre><p>Two things just happened. Tessl downloaded the tile into <code>.tessl/tiles/</code> (the canonical, agent-agnostic location) and <em>synced</em> it into the format your specific agent expects — <code>.claude/skills/</code> for Claude Code, <code>.cursor/rules/</code> for Cursor. That sync is why the same tile works in different agents without you doing extra work.</p>
+<h3>2. Look at what you just installed</h3>
+<p>Open <code>.tessl/tiles/learn/01-skills-in-30-minutes/</code>. You&#39;ll find:</p>
+<pre><code>01-skills-in-30-minutes/
+├── tile.json              # versioned package metadata
+└── skills/
+    └── commit-conventions/
+        ├── SKILL.md       # the contract: when to use, how to do it
+        └── examples/
+            ├── feat.diff
+            ├── fix.diff
+            └── chore.diff
+</code></pre><p>Open <code>SKILL.md</code>. The frontmatter looks like this:</p>
+<pre><code class="hljs language-yaml"><span class="hljs-meta">---</span>
+<span class="hljs-attr">name:</span> <span class="hljs-string">commit-conventions</span>
+<span class="hljs-attr">description:</span> <span class="hljs-string">Use</span> <span class="hljs-string">when</span> <span class="hljs-string">the</span> <span class="hljs-string">user</span> <span class="hljs-string">asks</span> <span class="hljs-string">for</span> <span class="hljs-string">a</span> <span class="hljs-string">commit</span> <span class="hljs-string">message,</span> <span class="hljs-string">or</span> <span class="hljs-string">has</span> <span class="hljs-string">staged</span> <span class="hljs-string">changes</span> <span class="hljs-string">and</span> <span class="hljs-string">wants</span> <span class="hljs-string">help</span> <span class="hljs-string">summarising</span> <span class="hljs-string">them.</span> <span class="hljs-string">Generates</span> <span class="hljs-string">a</span> <span class="hljs-string">Conventional</span> <span class="hljs-string">Commits–formatted</span> <span class="hljs-string">message</span> <span class="hljs-string">from</span> <span class="hljs-string">a</span> <span class="hljs-string">diff.</span>
+<span class="hljs-meta">---</span>
+</code></pre><p>That <code>description</code> field is what the agent reads to decide <em>whether to use</em> this skill on any given turn. The body of the file tells it <em>how</em>. Read the body — it&#39;s short. That&#39;s deliberate: SKILL.md should fit comfortably in your head.</p>
+<h3>3. Trigger the skill</h3>
+<p>Stage some real changes in your repo. If you&#39;re using the empty <code>try-skills/</code> you spun up, create a quick file:</p>
+<pre><code class="hljs language-bash"><span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;# Try Skills&quot;</span> &gt; README.md
+git add README.md
+</code></pre><p>Then ask your agent — in Claude Code, Cursor&#39;s chat, whatever you&#39;re using:</p>
+<blockquote>
+<p><em>&quot;What&#39;s a good commit message for the staged changes?&quot;</em></p>
+</blockquote>
+<p>The agent should recognise the prompt matches the skill&#39;s <code>description</code>, load SKILL.md, look at your staged diff, and propose something like:</p>
+<pre><code>docs: add initial README
+
+Adds a placeholder README to seed the repo.
+</code></pre><p>Try staging different changes — a new function, a bug fix, a dependency bump — and ask again. Notice the prefix changes: <code>feat:</code>, <code>fix:</code>, <code>chore:</code>, <code>refactor:</code>. That&#39;s the skill doing its job.</p>
+<h2>Verify it works</h2>
+<p>Three quick checks:</p>
+<ul>
+<li><code>tessl list</code> shows <code>learn/01-skills-in-30-minutes</code> installed with its version.</li>
+<li>Your agent&#39;s skill directory (<code>.claude/skills/</code> or <code>.cursor/rules/</code>) contains the synced <code>commit-conventions</code> files.</li>
+<li>A prompt that doesn&#39;t match the description — <em>&quot;explain this function&quot;</em> — does <strong>not</strong> load the skill. That&#39;s important. Skills load only when relevant; they&#39;re not always-on context.</li>
+</ul>
+<p>If the skill doesn&#39;t trigger, the most common cause is a too-narrow prompt. The <code>description</code> field is doing fuzzy matching, not regex — say the words &quot;commit&quot;, &quot;message&quot;, or &quot;staged changes&quot; and you&#39;ll hit it.</p>
+<h2>Where to go next</h2>
+<p>You&#39;ve installed a skill, watched the agent pick it up, and seen the difference it makes. The obvious next question is: <strong>how do I write one?</strong> That&#39;s <a href="/modules/02-writing-your-first-skill/">Module 2 — Writing your first skill</a>. You&#39;ll author your own version of <code>commit-conventions</code> from scratch, learn the SKILL.md anatomy properly, and lint it before installing it locally.</p>
+<p>If you&#39;d rather poke around first, two CLI commands worth knowing:</p>
+<ul>
+<li><code>tessl search</code> — interactive search of the registry.</li>
+<li><code>tessl tile info learn/01-skills-in-30-minutes</code> — show this tile&#39;s full metadata, including review eval score.</li>
+</ul>
+<p>That eval score is a quality signal we&#39;ll come back to in Module 3.</p>
+
+  </div>
+  <div class="completion-area">
+    <button class="complete-btn" id="complete-btn" data-module="m1">
+      Mark module 1 as complete
+    </button>
+    <span class="complete-check" id="complete-check">Module 1 complete ✓</span>
+  </div>
+  <nav class="page-nav">
+    <span></span>
+    <a href="/m2/" class="nav-btn">Module 2 &#8594;</a>
+  </nav>
+</article>
+</main>
+<script src="/progress.js"></script>
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 5 — Rolling out skills to a team — Tessl Learn</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="preview-ribbon">PREVIEW</div>
+
+<header class="site-header">
+  <a href="/" class="site-logo" aria-label="Tessl Learn home">
+    <svg width="90" height="22" viewBox="0 0 90 22" xmlns="http://www.w3.org/2000/svg">
+      <text x="0" y="17" font-family="'Atkinson Hyperlegible Next',system-ui,sans-serif" font-size="18" font-weight="700" fill="#fafafa" letter-spacing="-0.5">tessl</text>
+      <text x="50" y="17" font-family="'Atkinson Hyperlegible Next',system-ui,sans-serif" font-size="12" font-weight="400" fill="#04dd7c">learn</text>
+    </svg>
+  </a>
+  <nav class="site-nav">
+    <a href="https://docs.tessl.io" target="_blank" rel="noopener">Docs</a>
+    <a href="https://tessl.io" target="_blank" rel="noopener">tessl.io</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Toggle menu">&#9776;</button>
+</header>
+
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-inner">
+    <div class="sidebar-brand">
+      <span class="sidebar-title">Agent Skills Curriculum</span>
+      <span class="sidebar-sub">Five modules, one through-line.</span>
+    </div>
+    <div class="sidebar-modules">
+      <div class="sidebar-label">Core track</div>
+      
+      <a href="/m1/" class="nav-module" data-module="m1">
+        <span class="mod-num">1</span>
+        <span class="mod-title">Skills in 30 minutes</span>
+        <span class="mod-status" id="status-m1"></span>
+      </a>
+      <a href="/m2/" class="nav-module" data-module="m2">
+        <span class="mod-num">2</span>
+        <span class="mod-title">Writing your first skill</span>
+        <span class="mod-status" id="status-m2"></span>
+      </a>
+      <a href="/m3/" class="nav-module" data-module="m3">
+        <span class="mod-num">3</span>
+        <span class="mod-title">Evals and scenarios</span>
+        <span class="mod-status" id="status-m3"></span>
+      </a>
+      <a href="/m4/" class="nav-module" data-module="m4">
+        <span class="mod-num">4</span>
+        <span class="mod-title">Skills library</span>
+        <span class="mod-status" id="status-m4"></span>
+      </a>
+      <a href="/m5/" class="nav-module active" data-module="m5">
+        <span class="mod-num">5</span>
+        <span class="mod-title">Rolling out to a team</span>
+        <span class="mod-status" id="status-m5"></span>
+      </a>
+    </div>
+    <div class="sidebar-footer">
+      <a href="https://docs.tessl.io" target="_blank" rel="noopener">docs.tessl.io ↗</a>
+    </div>
+  </div>
+</nav>
+<main class="content" id="content">
+  
+<article class="module-body">
+  <div class="module-eyebrow">Module 5</div>
+  <h1>Module 5 — Rolling out skills to a team</h1>
+  <div class="module-meta"><span class="meta-tag">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      90 min
+    </span><span class="meta-tag">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      AEL | tech lead
+    </span></div><div class="ships-box">
+      <span class="ships-label">What you keep</span>
+      <span class="ships-value">An org-readiness checklist plus the Skills Posture tool — the same one used in Building in the Open.</span>
+    </div><div class="install-box">
+      <span class="install-label">Install</span>
+      <code class="install-cmd">tessl install learn/05-team-rollout</code>
+    </div>
+  <div class="module-prose">
+    <blockquote>
+<p><strong>This module is for teams.</strong> If you&#39;re building skills for yourself, or for a small team where everyone installs what they want — Modules 1–4 are everything you need. Come back here when someone asks you to <em>&quot;sort out skills for the org&quot;</em>.</p>
+</blockquote>
+<p>Modules 1–4 were about <em>making</em> skills. This one is about <em>running</em> them — across forty developers, three teams, an audit-conscious security stakeholder, and a roadmap that was never going to wait.</p>
+<p>The audience here is <strong>AI Enablement Leads</strong>, tech leads, and platform engineers. If that&#39;s not you yet, bookmark this page and move on.</p>
+<h2>What you&#39;ll build</h2>
+<ul>
+<li>A governed workspace: roles assigned, publishing gated, members invited.</li>
+<li>An eval policy that gates publishes on review eval score.</li>
+<li>A workspace inventory you can show your security and platform stakeholders.</li>
+<li>A completed <strong>Skills Posture</strong> assessment — the same tool from the Building in the Open initiative — that tells you where your org is and what to do next.</li>
+</ul>
+<h2>The shape of the problem</h2>
+<p>Most teams hit the same three pains in the same order. Names match the field; the problem doesn&#39;t change.</p>
+<ol>
+<li><strong>Long-tail and visibility.</strong> You have producers — twenty, thirty, forty of them — already writing skills <em>somewhere</em>. Personal Cursor rules. Markdown files in random repos. A <code>.claude/</code> directory checked into one project. You can&#39;t see them all, can&#39;t tell if they overlap, and can&#39;t tell which ones matter.</li>
+<li><strong>Quality.</strong> You can&#39;t roll anything wider until you can answer <em>&quot;is this skill any good?&quot;</em> with a number you trust.</li>
+<li><strong>Cross-repo context.</strong> Internal services have consumer-facing context — auth conventions, how to call the billing API, where the shared types live. That context lives in heads and chat threads. You want it as a skill, attached to the service that owns it.</li>
+</ol>
+<p>Tessl&#39;s answer to all three is the same: a <strong>workspace registry</strong> with versioned tiles, automatic review evals, optional task evals, and one install command that works across every agent.</p>
+<p>This module is the playbook for getting there.</p>
+<h2>Prerequisites</h2>
+<ul>
+<li><p>Modules 2–4 completed, or equivalent practice. You should be comfortable creating a workspace, publishing a tile, and reading an eval result.</p>
+</li>
+<li><p>A workspace you own. If you don&#39;t yet:</p>
+<pre><code class="hljs language-bash">tessl workspace create acme-platform
+</code></pre></li>
+<li><p>SSO connected if your org needs it (see <code>tessl init --help</code> and the SSO docs for your IdP).</p>
+</li>
+</ul>
+<p>Install the scaffold:</p>
+<pre><code class="hljs language-bash">tessl install learn/05-team-rollout
+</code></pre><p>It includes a <strong>Skills Posture checklist</strong> as a markdown document you fill in, a sample governance policy, and the eval gate scripts used below.</p>
+<h2>Step-by-step</h2>
+<h3>1. Set the roles before anyone publishes</h3>
+<p>Workspaces have four roles, in increasing power:</p>
+<ul>
+<li><strong>member</strong> — can read tiles in the workspace.</li>
+<li><strong>publisher</strong> — can publish tiles into the workspace.</li>
+<li><strong>manager</strong> — publisher plus member management.</li>
+<li><strong>owner</strong> — manager plus workspace deletion.</li>
+</ul>
+<p>For a team rolling skills out for the first time, the right starting allocation is usually:</p>
+<ul>
+<li><strong>Everyone in scope:</strong> <code>member</code>. Default to read-only.</li>
+<li><strong>Two to four trusted producers:</strong> <code>publisher</code>. The people you&#39;d let merge to <code>main</code>.</li>
+<li><strong>You + one backup:</strong> <code>manager</code>.</li>
+<li><strong>You:</strong> <code>owner</code>.</li>
+</ul>
+<p>Add them:</p>
+<pre><code class="hljs language-bash">tessl workspace add-member \
+  --workspace acme-platform \
+  --username alice \
+  --role publisher
+
+tessl workspace list-members acme-platform
+</code></pre><blockquote>
+<p><strong>Resist the urge to make everyone a publisher.</strong> The point of a workspace is that the registry is curated. Five trusted publishers producing reviewed tiles beats forty producers publishing whatever.</p>
+</blockquote>
+<h3>2. Decide what counts as a passing skill</h3>
+<p>Before anyone publishes, agree on the quality bar. Review evals run automatically on every publish — what you decide here is the <em>threshold</em> below which you don&#39;t accept a publish.</p>
+<p>A sensible starting policy — copy this into <code>policy.md</code> in your repo and adjust the thresholds to match your team&#39;s bar:</p>
+<pre><code class="hljs language-markdown"><span class="hljs-section"># Skills Governance Policy</span>
+
+Owner: [your name]
+
+<span class="hljs-section">## Quality thresholds</span>
+
+| Signal | Threshold | Action if missed |
+|---|---|---|
+| Review eval score | ≥ 85 / 100 | Block publish; producer runs <span class="hljs-code">`tessl skill review --optimize`</span> first |
+| Task eval coverage | ≥ 1 scenario set per skill | Warn on publish; required before tile reaches <span class="hljs-code">`1.0.0`</span> |
+| Description specificity | Manual review | Manager spot-checks first three publishes per new producer |
+
+<span class="hljs-section">## Roles</span>
+
+| Role | Who | Responsibilities |
+|---|---|---|
+| owner | [name] | Workspace configuration |
+| manager | [name], [backup] | Member management, policy updates |
+| publisher | [list] | Publishing and maintaining tiles |
+| member | Everyone in scope | Installing and using tiles |
+
+<span class="hljs-section">## Cadence</span>
+
+<span class="hljs-bullet">-</span> Eval scores reviewed quarterly.
+<span class="hljs-bullet">-</span> Posture assessment run quarterly (see <span class="hljs-code">`posture-checklist.md`</span>).
+<span class="hljs-bullet">-</span> Policy reviewed every six months or after a significant incident.
+</code></pre><p>You can wire the score threshold into CI with the <code>--threshold</code> flag on review:</p>
+<pre><code class="hljs language-bash">tessl skill review --threshold 85 ./skills/commit-conventions
+<span class="hljs-comment"># exits non-zero if below 85, perfect for blocking a PR</span>
+</code></pre><p>Add this workflow to <code>.github/workflows/skills-gate.yml</code> — it runs on every PR that touches <code>skills/</code> or <code>tiles/</code>:</p>
+<pre><code class="hljs language-yaml"><span class="hljs-attr">name:</span> <span class="hljs-string">Skills</span> <span class="hljs-string">eval</span> <span class="hljs-string">gate</span>
+<span class="hljs-attr">on:</span>
+  <span class="hljs-attr">pull_request:</span>
+    <span class="hljs-attr">paths:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">&#x27;skills/**&#x27;</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">&#x27;tiles/**&#x27;</span>
+<span class="hljs-attr">jobs:</span>
+  <span class="hljs-attr">eval-gate:</span>
+    <span class="hljs-attr">runs-on:</span> <span class="hljs-string">ubuntu-latest</span>
+    <span class="hljs-attr">steps:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">uses:</span> <span class="hljs-string">actions/checkout@v4</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Install</span> <span class="hljs-string">Tessl</span> <span class="hljs-string">CLI</span>
+        <span class="hljs-attr">run:</span> <span class="hljs-string">curl</span> <span class="hljs-string">-fsSL</span> <span class="hljs-string">https://tessl.io/install.sh</span> <span class="hljs-string">|</span> <span class="hljs-string">sh</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Review</span> <span class="hljs-string">changed</span> <span class="hljs-string">skills</span>
+        <span class="hljs-attr">run:</span> <span class="hljs-string">|
+          git diff --name-only origin/main...HEAD \
+            | grep -E &#x27;^(skills|tiles/.*/skills)/&#x27; \
+            | xargs -I{} dirname {} | sort -u \
+            | xargs -I{} tessl skill review --threshold 85 {}</span>
+</code></pre><p>That&#39;s your first eval gate.</p>
+<h3>3. Bring existing skills under governance</h3>
+<p>Most orgs are not starting from zero. You have a long tail of skills <em>somewhere</em>, owned by developers who don&#39;t yet know your workspace exists. Two paths:</p>
+<ul>
+<li><strong>Voluntary onboarding.</strong> Identify your active producers — the thirty to forty people doing the most agent work — and pair-publish their best skill into the workspace with them. Five conversations buys you ten tiles and a set of internal champions.</li>
+<li><strong>Claiming flow.</strong> For skills already on GitHub, <code>tessl install github:owner/repo --skill &lt;name&gt;</code> brings them under Tessl&#39;s view without moving them. Producers can then <code>tessl skill publish</code> them into the workspace properly when they&#39;re ready. The point is to make the path <em>easier</em> than not using Tessl, not to force a migration.</li>
+</ul>
+<p>Either way, get a baseline inventory:</p>
+<pre><code class="hljs language-bash">tessl list --workspace acme-platform
+</code></pre><p>That&#39;s your starting view of <em>how many skills do we actually have</em>.</p>
+<h3>4. Wire skills to the services that own context</h3>
+<p>This is the cross-repo-context capability. The pattern: every internal service that has consumer-facing rules — your auth service, your billing API, your shared design system — gets its own tile in the workspace. The tile contains skills and rules that <em>consumers</em> of that service load when they&#39;re integrating against it.</p>
+<pre><code class="hljs language-bash">tessl tile new \
+  --name acme-platform/billing-api-consumer \
+  --summary <span class="hljs-string">&quot;Conventions and helper skills for consumers of the billing API&quot;</span> \
+  --workspace acme-platform \
+  --path ./tiles/billing-api-consumer
+</code></pre><p>Inside it: a skill that knows the billing API&#39;s auth shape, a rules file with the canonical error handling pattern, a doc tile linking the API reference. Consumers install one tile and their agent suddenly knows how to call your billing API properly.</p>
+<p>When the API changes, the <em>service team</em> publishes a new version of the tile. Consumers pick it up via <code>tessl update</code>. The context lives where it can be maintained — next to the service, owned by the people who change it.</p>
+<h3>5. Generate scenarios from production commits</h3>
+<p>For mission-critical skills, hand-rolled scenarios don&#39;t cover enough surface area. Use the scenario generator against real commits in the service repo:</p>
+<pre><code class="hljs language-bash">tessl repo select-commits acme/billing-api --since 2026-01-01 --count 50
+<span class="hljs-comment"># pick 10-15 commits that exercise the auth + error paths</span>
+
+tessl scenario generate acme/billing-api \
+  --commits abc,def,ghi,... \
+  --workspace acme-platform
+
+tessl scenario download --last --output tiles/billing-api-consumer/evals
+tessl <span class="hljs-built_in">eval</span> run ./tiles/billing-api-consumer
+</code></pre><p>You now have a behavioural eval set sourced from real changes in the service. When the service changes, regenerate. When a consumer reports a regression, add the commit that caused it as a new scenario. The eval set grows with the service.</p>
+<h3>6. Distribute across consuming repos</h3>
+<p>Producers publish. Consumers install. The agent-agnostic part of Tessl matters here: the same tile installs into Cursor-using teams and Claude Code-using teams without anyone having to translate.</p>
+<p>For a fleet rollout — installing one tile across many repos — use the per-repo <code>tessl install</code> driven from a script, or wire it into the repo template your platform team owns. The pattern that scales: every new repo&#39;s bootstrap script runs <code>tessl init</code> and <code>tessl install acme-platform/foundation</code>, where <code>foundation</code> is the small set of tiles every repo should have.</p>
+<h3>7. Fill in the Skills Posture assessment</h3>
+<p>Fill in this <code>posture-checklist.md</code>. Score each item: Yes (1) · Partial (0.5) · No (0). Target 13/15 by end of year one.</p>
+<pre><code class="hljs language-markdown"><span class="hljs-section"># Skills Posture Assessment</span>
+
+Date: [YYYY-MM-DD]  Assessor: [name]
+
+<span class="hljs-section">## 1. Visibility — do you know what skills exist in your org?</span>
+
+<span class="hljs-bullet">-</span> [ ] All official skills live in a named workspace on the Tessl registry.
+<span class="hljs-bullet">-</span> [ ] <span class="hljs-code">`tessl list --workspace &lt;your-workspace&gt;`</span> gives a complete inventory.
+<span class="hljs-bullet">-</span> [ ] Every published tile has a named owner.
+
+Score: /3
+
+<span class="hljs-section">## 2. Quality — do you have a quality bar, and is it measured?</span>
+
+<span class="hljs-bullet">-</span> [ ] Every published skill has a review eval score ≥ 85.
+<span class="hljs-bullet">-</span> [ ] Your highest-use skills have a task eval scenario set.
+<span class="hljs-bullet">-</span> [ ] CI blocks publishes that drop a skill below the threshold.
+
+Score: /3
+
+<span class="hljs-section">## 3. Ownership — does every skill have a named owner?</span>
+
+<span class="hljs-bullet">-</span> [ ] Every tile has a named publisher responsible for maintaining it.
+<span class="hljs-bullet">-</span> [ ] There is a manager notified when a tile&#x27;s eval score drops.
+<span class="hljs-bullet">-</span> [ ] Skills untouched for 6+ months have been reviewed for relevance.
+
+Score: /3
+
+<span class="hljs-section">## 4. Lifecycle — is there a path for retiring or replacing skills?</span>
+
+<span class="hljs-bullet">-</span> [ ] You have a documented process for deprecating a tile.
+<span class="hljs-bullet">-</span> [ ] You have unpublished at least one skill that was no longer useful.
+<span class="hljs-bullet">-</span> [ ] Consumers receive notice before a deprecated tile is removed.
+
+Score: /3
+
+<span class="hljs-section">## 5. Distribution — can a new repo get the right skills in under a minute?</span>
+
+<span class="hljs-bullet">-</span> [ ] New repos run <span class="hljs-code">`tessl init`</span> and install the workspace foundation tile as part of bootstrap.
+<span class="hljs-bullet">-</span> [ ] A developer joining a new team can find and install relevant tiles in under five minutes.
+<span class="hljs-bullet">-</span> [ ] A published &quot;foundation&quot; tile covers the minimum set every repo should have.
+
+Score: /3
+
+<span class="hljs-section">## Summary</span>
+
+| Dimension    | Score | Target |
+|---|---|---|
+| Visibility   |   /3  |  3/3   |
+| Quality      |   /3  |  3/3   |
+| Ownership    |   /3  |  2/3   |
+| Lifecycle    |   /3  |  2/3   |
+| Distribution |   /3  |  3/3   |
+| <span class="hljs-strong">**Total**</span>    | <span class="hljs-strong">**/15**</span> | <span class="hljs-strong">**13/15**</span> |
+
+<span class="hljs-section">## Top three actions this quarter</span>
+
+<span class="hljs-bullet">1.</span> 
+<span class="hljs-bullet">2.</span> 
+<span class="hljs-bullet">3.</span> 
+</code></pre><p>Run this quarterly. The score is less important than the trend. (The same artefact ships in the Building in the Open initiative — same checklist, two surfaces.)</p>
+<h2>Verify it works</h2>
+<ul>
+<li><code>tessl workspace list-members acme-platform</code> shows the role allocation you designed in step 1.</li>
+<li>CI blocks a PR that drops a skill&#39;s review eval score below your threshold.</li>
+<li>At least one service has a <code>*-consumer</code> tile and a consuming repo installing it.</li>
+<li>The Skills Posture checklist is filled in, with a baseline score and three things named as next-quarter work.</li>
+</ul>
+<h2>Where to go next</h2>
+<p>You&#39;ve worked through all five modules. From &quot;what is a skill?&quot; to a governed workspace with eval gates, behavioural scenarios sourced from production, and a posture assessment driving the next quarter.</p>
+<p>The patterns site at <a href="https://ai-coding-patterns.vercel.app">ai-coding-patterns.vercel.app</a> is where the <em>organisational patterns</em> behind this module are catalogued — interviews, governance shapes, scaling tracks. Tessl Learn taught you how; the patterns site explains why.</p>
+<p>When you&#39;ve taken your team through this once, the loop is the loop: more skills, tighter rubrics, more services owning their own tiles. The posture score goes up. The long tail shrinks. That&#39;s the win.</p>
+
+  </div>
+  <div class="completion-area">
+    <button class="complete-btn" id="complete-btn" data-module="m5">
+      Mark module 5 as complete
+    </button>
+    <span class="complete-check" id="complete-check">Module 5 complete ✓</span>
+  </div>
+  <nav class="page-nav">
+    <a href="/m4/" class="nav-btn">&#8592; Module 4</a>
+    <span class="track-done">Track complete ✓</span>
+  </nav>
+</article>
+</main>
+<script src="/progress.js"></script>
+</body>
+</html>

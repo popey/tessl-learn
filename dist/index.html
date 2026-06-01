@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tessl Learn — Agent Skills Curriculum</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="preview-ribbon">PREVIEW</div>
+
+<header class="site-header">
+  <a href="/" class="site-logo" aria-label="Tessl Learn home">
+    <svg width="90" height="22" viewBox="0 0 90 22" xmlns="http://www.w3.org/2000/svg">
+      <text x="0" y="17" font-family="'Atkinson Hyperlegible Next',system-ui,sans-serif" font-size="18" font-weight="700" fill="#fafafa" letter-spacing="-0.5">tessl</text>
+      <text x="50" y="17" font-family="'Atkinson Hyperlegible Next',system-ui,sans-serif" font-size="12" font-weight="400" fill="#04dd7c">learn</text>
+    </svg>
+  </a>
+  <nav class="site-nav">
+    <a href="https://docs.tessl.io" target="_blank" rel="noopener">Docs</a>
+    <a href="https://tessl.io" target="_blank" rel="noopener">tessl.io</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Toggle menu">&#9776;</button>
+</header>
+
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-inner">
+    <div class="sidebar-brand">
+      <span class="sidebar-title">Agent Skills Curriculum</span>
+      <span class="sidebar-sub">Five modules, one through-line.</span>
+    </div>
+    <div class="sidebar-modules">
+      <div class="sidebar-label">Core track</div>
+      
+      <a href="/m1/" class="nav-module" data-module="m1">
+        <span class="mod-num">1</span>
+        <span class="mod-title">Skills in 30 minutes</span>
+        <span class="mod-status" id="status-m1"></span>
+      </a>
+      <a href="/m2/" class="nav-module" data-module="m2">
+        <span class="mod-num">2</span>
+        <span class="mod-title">Writing your first skill</span>
+        <span class="mod-status" id="status-m2"></span>
+      </a>
+      <a href="/m3/" class="nav-module" data-module="m3">
+        <span class="mod-num">3</span>
+        <span class="mod-title">Evals and scenarios</span>
+        <span class="mod-status" id="status-m3"></span>
+      </a>
+      <a href="/m4/" class="nav-module" data-module="m4">
+        <span class="mod-num">4</span>
+        <span class="mod-title">Skills library</span>
+        <span class="mod-status" id="status-m4"></span>
+      </a>
+      <a href="/m5/" class="nav-module" data-module="m5">
+        <span class="mod-num">5</span>
+        <span class="mod-title">Rolling out to a team</span>
+        <span class="mod-status" id="status-m5"></span>
+      </a>
+    </div>
+    <div class="sidebar-footer">
+      <a href="https://docs.tessl.io" target="_blank" rel="noopener">docs.tessl.io ↗</a>
+    </div>
+  </div>
+</nav>
+<main class="content content--index" id="content">
+  
+<div class="index-body">
+  <div class="hero">
+    <h1>Agent Skills Curriculum</h1>
+    <p class="hero-sub">Five modules. One through-line. Build, evaluate, and roll out agent skills across your team.</p>
+  </div>
+  <div class="module-grid">
+    
+    <a href="/m1/" class="module-card" data-module="m1">
+      <div class="card-eyebrow">Module 1</div>
+      <h2 class="card-title">Skills in 30 minutes</h2>
+      <p class="card-desc">Install a skill, run it, see what changed. The fastest path to feeling what a skill is.</p>
+      <div class="card-meta">
+        <span>30 min</span>
+        <span>developer</span>
+      </div>
+      <span class="card-status" id="card-status-m1"></span>
+    </a>
+    <a href="/m2/" class="module-card" data-module="m2">
+      <div class="card-eyebrow">Module 2</div>
+      <h2 class="card-title">Writing your first skill</h2>
+      <p class="card-desc">Author commit-conventions from scratch. Learn the SKILL.md shape, lint it, install it locally.</p>
+      <div class="card-meta">
+        <span>45 min</span>
+        <span>developer</span>
+      </div>
+      <span class="card-status" id="card-status-m2"></span>
+    </a>
+    <a href="/m3/" class="module-card" data-module="m3">
+      <div class="card-eyebrow">Module 3</div>
+      <h2 class="card-title">Evals and scenarios</h2>
+      <p class="card-desc">Prove your skill works. Review evals catch shape problems; scenarios catch behaviour problems. Generate, edit, and run them.</p>
+      <div class="card-meta">
+        <span>60 min</span>
+        <span>developer | tech lead</span>
+      </div>
+      <span class="card-status" id="card-status-m3"></span>
+    </a>
+    <a href="/m4/" class="module-card" data-module="m4">
+      <div class="card-eyebrow">Module 4</div>
+      <h2 class="card-title">Building a skills library</h2>
+      <p class="card-desc">Group related skills into a versioned library inside a workspace. Discoverable, governable, agent-agnostic.</p>
+      <div class="card-meta">
+        <span>75 min</span>
+        <span>developer | tech lead</span>
+      </div>
+      <span class="card-status" id="card-status-m4"></span>
+    </a>
+    <a href="/m5/" class="module-card" data-module="m5">
+      <div class="card-eyebrow">Module 5</div>
+      <h2 class="card-title">Rolling out skills to a team</h2>
+      <p class="card-desc">For AELs and tech leads. Roles, eval gates on publish, posture, and the org-readiness checklist.</p>
+      <div class="card-meta">
+        <span>90 min</span>
+        <span>AEL | tech lead</span>
+      </div>
+      <span class="card-status" id="card-status-m5"></span>
+    </a>
+  </div>
+</div>
+</main>
+<script src="/progress.js"></script>
+</body>
+</html>

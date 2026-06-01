@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 2 — Writing your first skill — Tessl Learn</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="preview-ribbon">PREVIEW</div>
+
+<header class="site-header">
+  <a href="/" class="site-logo" aria-label="Tessl Learn home">
+    <svg width="90" height="22" viewBox="0 0 90 22" xmlns="http://www.w3.org/2000/svg">
+      <text x="0" y="17" font-family="'Atkinson Hyperlegible Next',system-ui,sans-serif" font-size="18" font-weight="700" fill="#fafafa" letter-spacing="-0.5">tessl</text>
+      <text x="50" y="17" font-family="'Atkinson Hyperlegible Next',system-ui,sans-serif" font-size="12" font-weight="400" fill="#04dd7c">learn</text>
+    </svg>
+  </a>
+  <nav class="site-nav">
+    <a href="https://docs.tessl.io" target="_blank" rel="noopener">Docs</a>
+    <a href="https://tessl.io" target="_blank" rel="noopener">tessl.io</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Toggle menu">&#9776;</button>
+</header>
+
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-inner">
+    <div class="sidebar-brand">
+      <span class="sidebar-title">Agent Skills Curriculum</span>
+      <span class="sidebar-sub">Five modules, one through-line.</span>
+    </div>
+    <div class="sidebar-modules">
+      <div class="sidebar-label">Core track</div>
+      
+      <a href="/m1/" class="nav-module" data-module="m1">
+        <span class="mod-num">1</span>
+        <span class="mod-title">Skills in 30 minutes</span>
+        <span class="mod-status" id="status-m1"></span>
+      </a>
+      <a href="/m2/" class="nav-module active" data-module="m2">
+        <span class="mod-num">2</span>
+        <span class="mod-title">Writing your first skill</span>
+        <span class="mod-status" id="status-m2"></span>
+      </a>
+      <a href="/m3/" class="nav-module" data-module="m3">
+        <span class="mod-num">3</span>
+        <span class="mod-title">Evals and scenarios</span>
+        <span class="mod-status" id="status-m3"></span>
+      </a>
+      <a href="/m4/" class="nav-module" data-module="m4">
+        <span class="mod-num">4</span>
+        <span class="mod-title">Skills library</span>
+        <span class="mod-status" id="status-m4"></span>
+      </a>
+      <a href="/m5/" class="nav-module" data-module="m5">
+        <span class="mod-num">5</span>
+        <span class="mod-title">Rolling out to a team</span>
+        <span class="mod-status" id="status-m5"></span>
+      </a>
+    </div>
+    <div class="sidebar-footer">
+      <a href="https://docs.tessl.io" target="_blank" rel="noopener">docs.tessl.io ↗</a>
+    </div>
+  </div>
+</nav>
+<main class="content" id="content">
+  
+<article class="module-body">
+  <div class="module-eyebrow">Module 2</div>
+  <h1>Module 2 — Writing your first skill</h1>
+  <div class="module-meta"><span class="meta-tag">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      45 min
+    </span><span class="meta-tag">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      developer
+    </span></div><div class="ships-box">
+      <span class="ships-label">What you keep</span>
+      <span class="ships-value">A skill you authored — your own commit-conventions, ready to install.</span>
+    </div><div class="install-box">
+      <span class="install-label">Install</span>
+      <code class="install-cmd">tessl install learn/02-writing-your-first-skill</code>
+    </div>
+  <div class="module-prose">
+    <p>In Module 1 you installed a skill someone else wrote. In this module you write your own — a fresh version of <code>commit-conventions</code> built up from an empty file. By the end you&#39;ll know what every line of a SKILL.md does and why, you&#39;ll have linted it against the spec, and you&#39;ll have installed it into your own agent. Same end result as Module 1, but this time you understand every piece.</p>
+<h2>What you&#39;ll build</h2>
+<ul>
+<li>A skill called <code>my-commit-conventions</code> in a workspace of your own.</li>
+<li>A SKILL.md you wrote, validated against the Agent Skills specification.</li>
+<li>A locally-installed version of your skill, runnable in your agent right now.</li>
+</ul>
+<p>You also install a <em>starter scaffold</em> — <code>learn/02-writing-your-first-skill</code> — which provides the worked example, a SKILL.md template, and a small set of <code>examples/</code> diffs you can lift if you want a head start.</p>
+<h2>Prerequisites</h2>
+<ul>
+<li><p>Module 1 completed (or at least its mental model).</p>
+</li>
+<li><p>A Tessl workspace to publish into eventually. For learning, your personal workspace is fine. To create one:</p>
+<pre><code class="hljs language-bash">tessl workspace create my-workspace
+</code></pre></li>
+<li><p>The Tessl CLI and a coding agent, as in Module 1.</p>
+</li>
+</ul>
+<h2>Install the starter scaffold</h2>
+<pre><code class="hljs language-bash">tessl install learn/02-writing-your-first-skill
+</code></pre><p>This drops a reference SKILL.md, a template, and three example diffs into <code>.tessl/tiles/learn/02-writing-your-first-skill/</code>. Use them as scaffolding, not copy-paste fodder — the point of this module is that you write the skill.</p>
+<h2>Step-by-step</h2>
+<h3>1. Generate the skill scaffold</h3>
+<p>The CLI gives you a wizard that creates a well-formed skill directory in one shot:</p>
+<pre><code class="hljs language-bash">tessl skill new \
+  --name my-commit-conventions \
+  --description <span class="hljs-string">&quot;Use when the user asks for a commit message or wants help summarising staged changes. Generates a Conventional Commits–formatted message from a diff.&quot;</span> \
+  --workspace my-workspace \
+  --path ./skills/my-commit-conventions
+</code></pre><p>You&#39;ll get a directory like:</p>
+<pre><code>skills/my-commit-conventions/          ← tile root (your --path)
+├── tile.json                          # tile metadata and skill manifest
+└── skills/
+    └── my-commit-conventions/         ← skill directory (your --name)
+        └── SKILL.md                   # your skill file, stubbed and ready to edit
+</code></pre><p>The SKILL.md you write lives at <code>skills/my-commit-conventions/skills/my-commit-conventions/SKILL.md</code> — nested inside the tile&#39;s own <code>skills/</code> directory. The <code>tile.json</code> at the tile root references it:</p>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;my-workspace/my-commit-conventions&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;0.1.0&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;summary&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;...&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;private&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;skills&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;my-commit-conventions&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;path&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;skills/my-commit-conventions/SKILL.md&quot;</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre><blockquote>
+<p><strong>The description field matters more than anything else.</strong> It&#39;s the only thing the agent sees when deciding whether to load your skill. Write it as a <em>trigger condition</em> (what the user is doing) followed by a <em>capability statement</em> (what your skill does about it). Be specific. &quot;Helps with git&quot; is too vague to ever fire.</p>
+</blockquote>
+<h3>2. Write the body</h3>
+<p>Open <code>skills/my-commit-conventions/skills/my-commit-conventions/SKILL.md</code> and replace the placeholder body with this — read each line, don&#39;t just paste:</p>
+<pre><code class="hljs language-markdown">---
+name: my-commit-conventions
+<span class="hljs-section">description: Use when the user asks for a commit message or wants help summarising staged changes. Generates a Conventional Commits–formatted message from a diff.
+---</span>
+
+<span class="hljs-section"># Commit Conventions</span>
+
+You help the user write commit messages that follow the Conventional Commits specification.
+
+<span class="hljs-section">## When you&#x27;re triggered</span>
+
+The user has staged changes and wants a commit message, or has asked for help summarising recent changes.
+
+<span class="hljs-section">## What to do</span>
+
+<span class="hljs-bullet">1.</span> Read the staged diff (<span class="hljs-code">`git diff --cached`</span>) if you haven&#x27;t already.
+<span class="hljs-bullet">2.</span> Identify the dominant change type. Use the table below.
+<span class="hljs-bullet">3.</span> Compose a message of the form <span class="hljs-code">`&lt;type&gt;(&lt;optional scope&gt;): &lt;imperative subject&gt;`</span>.
+<span class="hljs-bullet">4.</span> Add a short body only if the diff has consequences a future reader would want flagged — breaking changes, migrations, security fixes.
+<span class="hljs-bullet">5.</span> Show the user the message before they commit. Don&#x27;t run <span class="hljs-code">`git commit`</span> unless they ask.
+
+<span class="hljs-section">## Type table</span>
+
+| Type | When |
+|---|---|
+| <span class="hljs-code">`feat`</span> | New user-visible capability. |
+| <span class="hljs-code">`fix`</span> | Bug fix the user can perceive. |
+| <span class="hljs-code">`refactor`</span> | Internal restructure with no behaviour change. |
+| <span class="hljs-code">`docs`</span> | Documentation only. |
+| <span class="hljs-code">`test`</span> | Tests only. |
+| <span class="hljs-code">`chore`</span> | Tooling, deps, build, CI — anything below the user&#x27;s perception. |
+| <span class="hljs-code">`perf`</span> | Measurable performance improvement. |
+
+<span class="hljs-section">## Subject line rules</span>
+
+<span class="hljs-bullet">-</span> Imperative mood (&quot;add&quot;, not &quot;added&quot; or &quot;adds&quot;).
+<span class="hljs-bullet">-</span> Lowercase first letter, no trailing period.
+<span class="hljs-bullet">-</span> Hard limit 72 characters.
+<span class="hljs-bullet">-</span> Scope is optional but useful when the repo has clear surfaces: <span class="hljs-code">`feat(auth):`</span>, <span class="hljs-code">`fix(api):`</span>.
+
+<span class="hljs-section">## Examples</span>
+
+See <span class="hljs-code">`examples/`</span> for diff → message pairs you can use to ground your reasoning.
+</code></pre><p>That&#39;s a working skill. Two things to notice:</p>
+<ul>
+<li><strong>The body is for the agent, not the user.</strong> Write it as if briefing a competent colleague who already knows git — <em>not</em> as a tutorial. Don&#39;t restate what&#39;s obvious.</li>
+<li><strong>The frontmatter description is the only field the agent uses to <em>find</em> this skill.</strong> Once it&#39;s loaded, the body takes over. Get the description right and most other things forgive themselves.</li>
+</ul>
+<h3>3. Add examples (optional but recommended)</h3>
+<p>Drop a few diff/message pairs into <code>examples/</code>. Three is usually enough:</p>
+<pre><code class="hljs language-bash"><span class="hljs-built_in">mkdir</span> -p skills/my-commit-conventions/examples
+</code></pre><p>Then create files like <code>examples/feat.md</code>:</p>
+<pre><code class="hljs language-markdown"><span class="hljs-section"># feat</span>
+
+<span class="hljs-section">## Diff</span>
+
+<span class="hljs-code">```diff
++ export function exportToCSV(rows: Row[]) {
++   return rows.map(r =&gt; Object.values(r).join(&quot;,&quot;)).join(&quot;\n&quot;);
++ }
+```</span>
+
+<span class="hljs-section">## Message</span>
+
+<span class="hljs-code">```
+feat(export): add CSV exporter
+
+Adds a single-call CSV exporter used by the new download button.
+```</span>
+</code></pre><p>Examples don&#39;t change behaviour through magic — they&#39;re just files SKILL.md can reference. But when the body says <em>&quot;see <code>examples/</code> for diff → message pairs&quot;</em>, well-chosen examples make the agent&#39;s first-shot output noticeably better.</p>
+<h3>4. Lint your skill</h3>
+<p>Before you install or publish anything, run the linter:</p>
+<pre><code class="hljs language-bash">tessl skill lint ./skills/my-commit-conventions
+</code></pre><p>It validates:</p>
+<ul>
+<li>Required frontmatter fields are present.</li>
+<li>The description is non-trivial.</li>
+<li>Files referenced from SKILL.md actually exist.</li>
+<li>The directory matches the Agent Skills specification at <a href="https://agentskills.io/specification">agentskills.io</a>.</li>
+</ul>
+<p>Fix anything it complains about. If lint passes, your skill is structurally sound. Whether it <em>behaves well</em> is a separate question — Module 3 is about that.</p>
+<h3>5. Install your skill locally</h3>
+<p>You can install the skill straight from your filesystem without publishing it to the registry:</p>
+<pre><code class="hljs language-bash">tessl install file:./skills/my-commit-conventions
+</code></pre><p>This is the standard authoring loop: edit SKILL.md, reinstall, try the agent, edit again. Add <code>--watch-local</code> if you want the install to re-sync as you save:</p>
+<pre><code class="hljs language-bash">tessl install --watch-local file:./skills/my-commit-conventions
+</code></pre><h3>6. Try it</h3>
+<p>Stage a real change, ask your agent for a commit message, and compare its output to what <code>learn/01-skills-in-30-minutes</code> produced in Module 1. They should be similar — same job, same general shape. Differences usually point to differences in your description, body wording, or examples. Those differences are exactly what Module 3 helps you measure systematically.</p>
+<h2>Verify it works</h2>
+<ul>
+<li><code>tessl skill lint</code> returns a clean pass.</li>
+<li><code>tessl list</code> shows <code>my-workspace/my-commit-conventions</code> installed.</li>
+<li>A &quot;give me a commit message&quot; prompt triggers your skill, not the one from Module 1. (You can <code>tessl uninstall learn/01-skills-in-30-minutes</code> first if you want a clean test.)</li>
+<li>An unrelated prompt — <em>&quot;explain this function&quot;</em> — does not load the skill.</li>
+</ul>
+<h2>Where to go next</h2>
+<p>You have a working, locally-installed skill. The natural next question is: <strong>is it any good?</strong></p>
+<p>That&#39;s not a vibes question. <a href="/modules/03-evals/">Module 3 — Evals and scenarios</a> shows you how to answer it concretely:</p>
+<ul>
+<li>A <strong>review eval</strong> that scores your skill&#39;s <em>shape</em> against the spec — and can rewrite it for you.</li>
+<li>A <strong>scenario set</strong> that tests your skill&#39;s <em>behaviour</em> — runs it against real-looking inputs and grades the result.</li>
+</ul>
+<p>Once a skill has both signals attached, you can publish it confidently and let other people install it without a leap of faith.</p>
+
+  </div>
+  <div class="completion-area">
+    <button class="complete-btn" id="complete-btn" data-module="m2">
+      Mark module 2 as complete
+    </button>
+    <span class="complete-check" id="complete-check">Module 2 complete ✓</span>
+  </div>
+  <nav class="page-nav">
+    <a href="/m1/" class="nav-btn">&#8592; Module 1</a>
+    <a href="/m3/" class="nav-btn">Module 3 &#8594;</a>
+  </nav>
+</article>
+</main>
+<script src="/progress.js"></script>
+</body>
+</html>

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 4 — Building a skills library — Tessl Learn</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="preview-ribbon">PREVIEW</div>
+
+<header class="site-header">
+  <a href="/" class="site-logo" aria-label="Tessl Learn home">
+    <svg width="90" height="22" viewBox="0 0 90 22" xmlns="http://www.w3.org/2000/svg">
+      <text x="0" y="17" font-family="'Atkinson Hyperlegible Next',system-ui,sans-serif" font-size="18" font-weight="700" fill="#fafafa" letter-spacing="-0.5">tessl</text>
+      <text x="50" y="17" font-family="'Atkinson Hyperlegible Next',system-ui,sans-serif" font-size="12" font-weight="400" fill="#04dd7c">learn</text>
+    </svg>
+  </a>
+  <nav class="site-nav">
+    <a href="https://docs.tessl.io" target="_blank" rel="noopener">Docs</a>
+    <a href="https://tessl.io" target="_blank" rel="noopener">tessl.io</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Toggle menu">&#9776;</button>
+</header>
+
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-inner">
+    <div class="sidebar-brand">
+      <span class="sidebar-title">Agent Skills Curriculum</span>
+      <span class="sidebar-sub">Five modules, one through-line.</span>
+    </div>
+    <div class="sidebar-modules">
+      <div class="sidebar-label">Core track</div>
+      
+      <a href="/m1/" class="nav-module" data-module="m1">
+        <span class="mod-num">1</span>
+        <span class="mod-title">Skills in 30 minutes</span>
+        <span class="mod-status" id="status-m1"></span>
+      </a>
+      <a href="/m2/" class="nav-module" data-module="m2">
+        <span class="mod-num">2</span>
+        <span class="mod-title">Writing your first skill</span>
+        <span class="mod-status" id="status-m2"></span>
+      </a>
+      <a href="/m3/" class="nav-module" data-module="m3">
+        <span class="mod-num">3</span>
+        <span class="mod-title">Evals and scenarios</span>
+        <span class="mod-status" id="status-m3"></span>
+      </a>
+      <a href="/m4/" class="nav-module active" data-module="m4">
+        <span class="mod-num">4</span>
+        <span class="mod-title">Skills library</span>
+        <span class="mod-status" id="status-m4"></span>
+      </a>
+      <a href="/m5/" class="nav-module" data-module="m5">
+        <span class="mod-num">5</span>
+        <span class="mod-title">Rolling out to a team</span>
+        <span class="mod-status" id="status-m5"></span>
+      </a>
+    </div>
+    <div class="sidebar-footer">
+      <a href="https://docs.tessl.io" target="_blank" rel="noopener">docs.tessl.io ↗</a>
+    </div>
+  </div>
+</nav>
+<main class="content" id="content">
+  
+<article class="module-body">
+  <div class="module-eyebrow">Module 4</div>
+  <h1>Module 4 — Building a skills library</h1>
+  <div class="module-meta"><span class="meta-tag">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      75 min
+    </span><span class="meta-tag">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      developer | tech lead
+    </span></div><div class="ships-box">
+      <span class="ships-label">What you keep</span>
+      <span class="ships-value">A versioned tile in your workspace containing commit-conventions plus two related skills.</span>
+    </div><div class="install-box">
+      <span class="install-label">Install</span>
+      <code class="install-cmd">tessl install learn/04-skills-library</code>
+    </div>
+  <div class="module-prose">
+    <p>One skill is a demo. Real teams have <em>libraries</em> — coherent sets of skills that share a workspace, a versioning policy, and a publishing rhythm. This module is about that shape.</p>
+<p>You&#39;ll take <code>commit-conventions</code> from Module 2 and group it with two siblings — <code>pr-description</code> and <code>release-notes</code> — into a versioned tile in your workspace. Consumers install the whole library with one command. You manage the lifecycle in one place.</p>
+<h2>What you&#39;ll build</h2>
+<ul>
+<li>A workspace tile called <code>my-workspace/git-hygiene</code> containing three skills.</li>
+<li>A published, versioned release on the Tessl registry (private to your workspace).</li>
+<li>A clean understanding of when to bundle skills together and when to keep them separate.</li>
+</ul>
+<h2>A workspace is the answer to a real question</h2>
+<p>Until now, your skill has lived on your laptop. That&#39;s fine for learning. As soon as anyone else needs to install it, you face three problems:</p>
+<ol>
+<li><strong>Discovery.</strong> How do they know your skill exists?</li>
+<li><strong>Versioning.</strong> When you change it, how do they pick up the new version safely?</li>
+<li><strong>Trust.</strong> How do they know it&#39;s been linted, reviewed, evaluated?</li>
+</ol>
+<p><strong>Workspaces</strong> answer all three. A workspace is a private, named registry namespace. Tiles published into it are versioned, discoverable through <code>tessl search</code>, and carry their review eval scores with them. Workspaces have roles — <em>member</em>, <em>publisher</em>, <em>manager</em>, <em>owner</em> — so you control who can publish into them.</p>
+<p>A <em>tile</em> is the publishable unit inside a workspace. One tile can bundle:</p>
+<ul>
+<li>One skill (the simple case).</li>
+<li>Multiple related skills (a library).</li>
+<li>Skills + rules + documentation (a richer context bundle).</li>
+</ul>
+<p>Tiles are agent-agnostic. The same <code>my-workspace/git-hygiene@1.0.0</code> installs into Claude Code, Cursor, Codex, or Gemini in the format each one expects.</p>
+<h2>Prerequisites</h2>
+<ul>
+<li><p>Modules 2 and 3 completed — you have a linted, evaluated <code>commit-conventions</code>.</p>
+</li>
+<li><p>A workspace you can publish into. From Module 2:</p>
+<pre><code class="hljs language-bash">tessl workspace create my-workspace
+</code></pre></li>
+</ul>
+<p>Install the scaffold for this module:</p>
+<pre><code class="hljs language-bash">tessl install learn/04-skills-library
+</code></pre><p>It includes reference SKILL.md files for <code>pr-description</code> and <code>release-notes</code>, plus a sample multi-skill tile structure you can use as a layout reference.</p>
+<h2>Step-by-step</h2>
+<h3>1. Decide what belongs in the library</h3>
+<p>A library is not &quot;everything one team has ever written.&quot; It&#39;s a coherent group of skills that share an audience, a problem space, and a versioning rhythm. For this module the group is <em>git hygiene</em>:</p>
+<ul>
+<li><code>commit-conventions</code> — write a good commit message.</li>
+<li><code>pr-description</code> — write a good PR description from the branch&#39;s commits.</li>
+<li><code>release-notes</code> — generate release notes from the PRs between two tags.</li>
+</ul>
+<p>The shared shape: each takes git context and produces text humans need to read. Same audience, same problem space, same likely update cadence. That&#39;s the library.</p>
+<blockquote>
+<p><strong>Heuristic.</strong> If skill B&#39;s release cycle would always lag skill A&#39;s by weeks, they probably belong in separate tiles. Versioning skills together means versioning them <em>together</em>.</p>
+</blockquote>
+<h3>2. Create the tile</h3>
+<p>Use the tile wizard. The first skill you put inside it can be created in one shot:</p>
+<pre><code class="hljs language-bash">tessl tile new \
+  --name my-workspace/git-hygiene \
+  --summary <span class="hljs-string">&quot;Skills for clean git workflows: commits, PRs, release notes&quot;</span> \
+  --path ./tiles/git-hygiene \
+  --workspace my-workspace
+</code></pre><p>You&#39;ll get:</p>
+<pre><code>tiles/git-hygiene/
+├── tile.json          # name, version, summary, list of skills
+└── skills/
+    └── (empty for now)
+</code></pre><p>Open <code>tile.json</code> and look at the shape:</p>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;my-workspace/git-hygiene&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;0.1.0&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;summary&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Skills for clean git workflows: commits, PRs, release notes&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;skills&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre><p>Versioning is semver — <code>MAJOR.MINOR.PATCH</code>. Start at <code>0.1.0</code> while you&#39;re iterating; bump to <code>1.0.0</code> when the shape is stable enough for other teams to depend on.</p>
+<h3>3. Add the first skill</h3>
+<p>Copy your existing <code>commit-conventions</code> into the tile&#39;s <code>skills/</code> directory:</p>
+<pre><code class="hljs language-bash"><span class="hljs-built_in">cp</span> -r ./skills/my-commit-conventions ./tiles/git-hygiene/skills/commit-conventions
+</code></pre><p>Then update <code>tile.json</code> to declare it (or use the wizard via <code>tessl skill import</code>):</p>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;my-workspace/git-hygiene&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;0.1.0&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;summary&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Skills for clean git workflows: commits, PRs, release notes&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;skills&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;commit-conventions&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;path&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;skills/commit-conventions/SKILL.md&quot;</span> <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre><p>Lint the whole tile to make sure it&#39;s coherent:</p>
+<pre><code class="hljs language-bash">tessl tile lint ./tiles/git-hygiene
+</code></pre><h3>4. Add the sibling skills</h3>
+<p>Bring in <code>pr-description</code> and <code>release-notes</code>. Reference SKILL.md files for both are below — copy them into <code>skills/pr-description/SKILL.md</code> and <code>skills/release-notes/SKILL.md</code> and adjust to your house style. The key thing each one needs is a clear <code>description</code> that doesn&#39;t overlap with the others:</p>
+<p><strong><code>skills/pr-description/SKILL.md</code></strong></p>
+<pre><code class="hljs language-markdown">---
+name: pr-description
+<span class="hljs-section">description: Use when the user is opening a pull request and wants a description, or asks to describe what changed in their branch. Generates a structured PR description from the commits between the branch and main.
+---</span>
+
+<span class="hljs-section"># PR Description</span>
+
+You help the user write a pull request description that clearly communicates what changed, why, and what reviewers should focus on.
+
+<span class="hljs-section">## When you&#x27;re triggered</span>
+
+The user is about to open a PR, or has asked for help describing the changes in their current branch.
+
+<span class="hljs-section">## What to do</span>
+
+<span class="hljs-bullet">1.</span> Get the commits between the current branch and main: <span class="hljs-code">`git log main..HEAD --oneline`</span>
+<span class="hljs-bullet">2.</span> For each commit, note the type (feat/fix/refactor/etc.) and subject.
+<span class="hljs-bullet">3.</span> Identify the dominant theme — what is the overall change trying to accomplish?
+<span class="hljs-bullet">4.</span> Write a description using the structure below.
+<span class="hljs-bullet">5.</span> Show the description before the user submits. Don&#x27;t open the PR unless they ask.
+
+<span class="hljs-section">## Structure</span>
+
+<span class="hljs-strong">**What changed**</span> — one sentence, the dominant theme, written as a completed action: &quot;Adds X&quot;, &quot;Fixes Y&quot;, &quot;Refactors Z to...&quot;
+
+<span class="hljs-strong">**Why**</span> — one or two sentences on the motivation. What problem does this solve?
+
+<span class="hljs-strong">**What to review**</span> — a short bulleted list of anything a reviewer might question: non-obvious logic, tradeoffs, breaking changes. Omit if there&#x27;s nothing unusual.
+
+<span class="hljs-strong">**Testing**</span> — how was this tested? What should a reviewer run to verify it?
+
+<span class="hljs-section">## Subject line rules</span>
+
+<span class="hljs-bullet">-</span> Keep the PR title to 72 characters.
+<span class="hljs-bullet">-</span> Use the same Conventional Commits type as the dominant commit: <span class="hljs-code">`feat:`</span>, <span class="hljs-code">`fix:`</span>, <span class="hljs-code">`refactor:`</span>, etc.
+<span class="hljs-bullet">-</span> Scope is optional: <span class="hljs-code">`feat(auth): ...`</span>
+</code></pre><p><strong><code>skills/release-notes/SKILL.md</code></strong></p>
+<pre><code class="hljs language-markdown">---
+name: release-notes
+<span class="hljs-section">description: Use when the user is preparing a release and wants notes, or asks what changed between two versions or tags. Generates human-readable release notes from commits between two refs.
+---</span>
+
+<span class="hljs-section"># Release Notes</span>
+
+You help the user write release notes that give downstream consumers — other developers, end users, or both — a clear picture of what changed in a release.
+
+<span class="hljs-section">## When you&#x27;re triggered</span>
+
+The user is cutting a release and wants notes, or has asked what changed between two tags or refs.
+
+<span class="hljs-section">## What to do</span>
+
+<span class="hljs-bullet">1.</span> Establish the range. Ask if not clear: &quot;Which two tags or commits should I compare?&quot; Default to last tag vs HEAD: <span class="hljs-code">`git log $(git describe --tags --abbrev=0)..HEAD --oneline`</span>
+<span class="hljs-bullet">2.</span> Group changes by Conventional Commits type from the commit subjects.
+<span class="hljs-bullet">3.</span> Flag any breaking changes first. A <span class="hljs-code">`!`</span> suffix or the word &quot;breaking&quot; in a commit triggers this.
+<span class="hljs-bullet">4.</span> Write the release notes using the structure below.
+
+<span class="hljs-section">## Structure</span>
+
+<span class="hljs-strong">**Breaking changes**</span> — omit section if none. Each item names the change and what the consumer must do.
+
+<span class="hljs-strong">**What&#x27;s new**</span> — <span class="hljs-code">`feat:`</span> commits. User-facing language. Not &quot;add exportToCSV function&quot; — &quot;Export data to CSV.&quot;
+
+<span class="hljs-strong">**Fixes**</span> — <span class="hljs-code">`fix:`</span> commits. Describe what was broken, briefly.
+
+<span class="hljs-strong">**Under the hood**</span> — <span class="hljs-code">`refactor:`</span>, <span class="hljs-code">`chore:`</span>, <span class="hljs-code">`perf:`</span>, <span class="hljs-code">`docs:`</span> commits. Include only if downstream developers need to know: dependency upgrades, internal API changes, notable performance improvements.
+
+<span class="hljs-section">## Tone</span>
+
+Write for the reader who will consume this release, not the developer who wrote it. Translate technical changes into user-visible outcomes wherever possible.
+</code></pre><ul>
+<li><code>commit-conventions</code> — <em>&quot;the user wants a commit message&quot;</em></li>
+<li><code>pr-description</code> — <em>&quot;the user is opening a PR and wants a description&quot;</em></li>
+<li><code>release-notes</code> — <em>&quot;the user is preparing a release and wants notes between tags&quot;</em></li>
+</ul>
+<p>If two skills&#39; descriptions overlap, the agent will get confused about which one to load. Overlap is the most common reason a library underperforms in practice.</p>
+<p>Final <code>tile.json</code>:</p>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;my-workspace/git-hygiene&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;0.1.0&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;summary&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Skills for clean git workflows: commits, PRs, release notes&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;skills&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;commit-conventions&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;path&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;skills/commit-conventions/SKILL.md&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;pr-description&quot;</span><span class="hljs-punctuation">:</span>     <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;path&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;skills/pr-description/SKILL.md&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;release-notes&quot;</span><span class="hljs-punctuation">:</span>      <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;path&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;skills/release-notes/SKILL.md&quot;</span> <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre><h3>5. Install the whole library locally to dogfood</h3>
+<p>Before publishing, install the tile from your filesystem and try all three skills against your real workflow:</p>
+<pre><code class="hljs language-bash">tessl install --watch-local file:./tiles/git-hygiene
+</code></pre><p>Make some commits. Open a PR. Cut a release. Each prompt should load the right skill, and the three skills shouldn&#39;t trip over each other. If they do, tighten the descriptions before publishing.</p>
+<h3>6. Publish to your workspace</h3>
+<p>When the tile feels stable:</p>
+<pre><code class="hljs language-bash">tessl tile publish ./tiles/git-hygiene
+</code></pre><p>What happens server-side:</p>
+<ul>
+<li>The tile is linted again.</li>
+<li>All three skills are validated against the Agent Skills spec.</li>
+<li>A <strong>review eval runs automatically</strong> against each skill — the same one you ran by hand in Module 3. Scores appear on the tile&#39;s registry page within minutes.</li>
+<li>The version (<code>0.1.0</code> for the first publish) is locked. Future publishes need a <code>--bump patch|minor|major</code> or an explicit version edit.</li>
+</ul>
+<p>After it lands, anyone in <code>my-workspace</code> can install the whole library with one command:</p>
+<pre><code class="hljs language-bash">tessl install my-workspace/git-hygiene
+</code></pre><p>Or pin a specific version:</p>
+<pre><code class="hljs language-bash">tessl install my-workspace/[email protected]
+</code></pre><h3>7. Iterate</h3>
+<p>The library is in flight. Editing one skill, re-publishing, and bumping the version is now a one-line loop:</p>
+<pre><code class="hljs language-bash"><span class="hljs-comment"># edit SKILL.md for commit-conventions</span>
+tessl tile publish ./tiles/git-hygiene --bump patch
+<span class="hljs-comment"># new version: 0.1.1</span>
+</code></pre><p>Consumers who installed with <code>tessl install my-workspace/git-hygiene</code> can pick up the patch with:</p>
+<pre><code class="hljs language-bash">tessl update my-workspace/git-hygiene
+</code></pre><p><code>tessl outdated</code> shows them which tiles have new versions available. Same shape as npm or pip — just for context, not code.</p>
+<h2>Verify it works</h2>
+<ul>
+<li><code>tessl list</code> shows <code>my-workspace/git-hygiene</code> installed locally with three skills inside it.</li>
+<li>The tile&#39;s registry page (via <code>tessl tile info my-workspace/git-hygiene</code>) shows a review eval score for each skill, set automatically on publish.</li>
+<li>Each skill loads on the right prompt and only the right prompt — descriptions don&#39;t overlap.</li>
+<li>You can <code>tessl install my-workspace/git-hygiene</code> cleanly into a <em>different</em> repo. That&#39;s the discoverability + distribution test passing in one shot.</li>
+</ul>
+<h2>Where to go next</h2>
+<p>You have a library. One person uses it. The next leap is the one most teams stumble on: <strong>getting forty other people to use it too — and trusting them to publish back into it.</strong></p>
+<p>That&#39;s <a href="/modules/05-rolling-out-to-a-team/">Module 5 — Rolling out to a team</a>. It&#39;s written for AI Enablement Leads and tech leads. Roles, eval gates on publish, posture, and the org-readiness checklist.</p>
+
+  </div>
+  <div class="completion-area">
+    <button class="complete-btn" id="complete-btn" data-module="m4">
+      Mark module 4 as complete
+    </button>
+    <span class="complete-check" id="complete-check">Module 4 complete ✓</span>
+  </div>
+  <nav class="page-nav">
+    <a href="/m3/" class="nav-btn">&#8592; Module 3</a>
+    <a href="/m5/" class="nav-btn">Module 5 &#8594;</a>
+  </nav>
+</article>
+</main>
+<script src="/progress.js"></script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 3 — Evals and scenarios — Tessl Learn</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="preview-ribbon">PREVIEW</div>
+
+<header class="site-header">
+  <a href="/" class="site-logo" aria-label="Tessl Learn home">
+    <svg width="90" height="22" viewBox="0 0 90 22" xmlns="http://www.w3.org/2000/svg">
+      <text x="0" y="17" font-family="'Atkinson Hyperlegible Next',system-ui,sans-serif" font-size="18" font-weight="700" fill="#fafafa" letter-spacing="-0.5">tessl</text>
+      <text x="50" y="17" font-family="'Atkinson Hyperlegible Next',system-ui,sans-serif" font-size="12" font-weight="400" fill="#04dd7c">learn</text>
+    </svg>
+  </a>
+  <nav class="site-nav">
+    <a href="https://docs.tessl.io" target="_blank" rel="noopener">Docs</a>
+    <a href="https://tessl.io" target="_blank" rel="noopener">tessl.io</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Toggle menu">&#9776;</button>
+</header>
+
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-inner">
+    <div class="sidebar-brand">
+      <span class="sidebar-title">Agent Skills Curriculum</span>
+      <span class="sidebar-sub">Five modules, one through-line.</span>
+    </div>
+    <div class="sidebar-modules">
+      <div class="sidebar-label">Core track</div>
+      
+      <a href="/m1/" class="nav-module" data-module="m1">
+        <span class="mod-num">1</span>
+        <span class="mod-title">Skills in 30 minutes</span>
+        <span class="mod-status" id="status-m1"></span>
+      </a>
+      <a href="/m2/" class="nav-module" data-module="m2">
+        <span class="mod-num">2</span>
+        <span class="mod-title">Writing your first skill</span>
+        <span class="mod-status" id="status-m2"></span>
+      </a>
+      <a href="/m3/" class="nav-module active" data-module="m3">
+        <span class="mod-num">3</span>
+        <span class="mod-title">Evals and scenarios</span>
+        <span class="mod-status" id="status-m3"></span>
+      </a>
+      <a href="/m4/" class="nav-module" data-module="m4">
+        <span class="mod-num">4</span>
+        <span class="mod-title">Skills library</span>
+        <span class="mod-status" id="status-m4"></span>
+      </a>
+      <a href="/m5/" class="nav-module" data-module="m5">
+        <span class="mod-num">5</span>
+        <span class="mod-title">Rolling out to a team</span>
+        <span class="mod-status" id="status-m5"></span>
+      </a>
+    </div>
+    <div class="sidebar-footer">
+      <a href="https://docs.tessl.io" target="_blank" rel="noopener">docs.tessl.io ↗</a>
+    </div>
+  </div>
+</nav>
+<main class="content" id="content">
+  
+<article class="module-body">
+  <div class="module-eyebrow">Module 3</div>
+  <h1>Module 3 — Evals and scenarios</h1>
+  <div class="module-meta"><span class="meta-tag">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      60 min
+    </span><span class="meta-tag">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      developer | tech lead
+    </span></div><div class="ships-box">
+      <span class="ships-label">What you keep</span>
+      <span class="ships-value">An eval scaffold for commit-conventions, plus a generated scenario set you can edit and re-run.</span>
+    </div><div class="install-box">
+      <span class="install-label">Install</span>
+      <code class="install-cmd">tessl install learn/03-evals-and-scenarios</code>
+    </div>
+  <div class="module-prose">
+    <p>Your skill exists. It might work. <em>Might</em> is not a quality bar.</p>
+<p>This module gives you two quality signals that turn <em>&quot;I think it works&quot;</em> into <em>&quot;here&#39;s the score&quot;</em>:</p>
+<ol>
+<li><strong>Review evals</strong> — a fast structural check. Does the skill follow best practice? Run automatically on publish. Cheap.</li>
+<li><strong>Task evals via scenarios</strong> — behavioural tests. Given this input, did the skill produce a good output? Slower, deeper, run when you ask for them.</li>
+</ol>
+<p>Both come out the box. By the end of this module you&#39;ll have a numeric review eval score on your skill, a generated scenario set you&#39;ve edited by hand, and a task eval run with results you can read in your terminal.</p>
+<h2>What you&#39;ll build</h2>
+<ul>
+<li>A <code>commit-conventions</code> skill that&#39;s been optimised by a review eval pass — measurably better than where you left it in Module 2.</li>
+<li>A generated scenario set in <code>evals/</code>, sourced from real git commits.</li>
+<li>A task eval run that scores the skill against those scenarios, baseline vs. with-context.</li>
+</ul>
+<h2>Why two kinds of eval?</h2>
+<p>A SKILL.md can be <strong>well-formed but wrong</strong>. It can pass lint, follow the spec, and still produce bad commit messages because the body is missing a key instruction. Conversely it can produce great messages despite being scruffy. Structural and behavioural quality are different things; you need a signal for each.</p>
+<ul>
+<li><strong>Review evals</strong> answer: <em>is the skill built well?</em> They look at structure, frontmatter, instruction clarity, missing fields, ambiguous descriptions.</li>
+<li><strong>Task evals</strong> answer: <em>does the skill do the job?</em> They run the skill against scenarios and grade the output against a rubric.</li>
+</ul>
+<p>Hamza&#39;s framing from the field: review evals are the cheap, always-on signal that gets you out of &quot;it builds&quot; and into &quot;it&#39;s not embarrassing.&quot; Task evals are the heavier signal you need before rolling something out.</p>
+<h2>Prerequisites</h2>
+<ul>
+<li><p>Module 2 completed — you have <code>my-commit-conventions</code> linted and installed.</p>
+</li>
+<li><p>A repository linked to a Tessl project. Codebase evals attach to a project so results stay tied to your repo over time:</p>
+<pre><code class="hljs language-bash">tessl project create
+</code></pre></li>
+</ul>
+<p>Install this module&#39;s scaffold:</p>
+<pre><code class="hljs language-bash">tessl install learn/03-evals-and-scenarios
+</code></pre><p>It includes a pre-baked <code>evals/</code> directory you can use as a reference, plus a small sample repo at <code>examples/sample-repo/</code> with real commits you can generate scenarios from.</p>
+<h2>Step-by-step</h2>
+<h3>1. Run a review eval</h3>
+<p>Start with the cheap signal. From your skill directory:</p>
+<pre><code class="hljs language-bash">tessl skill review ./skills/my-commit-conventions
+</code></pre><p>You&#39;ll see a structured report:</p>
+<pre><code>Reviewing skills/my-commit-conventions...
+
+Overall score: 78 / 100
+
+Structure         ✓ 95 / 100
+Frontmatter       ✓ 88 / 100
+Description       ⚠ 60 / 100  — could be more specific about when to use
+Body clarity      ⚠ 70 / 100  — type table is good; subject rules could be tighter
+Examples          ✓ 90 / 100
+
+Suggestions:
+  - Description: name the trigger phrases users actually say (&quot;commit message&quot;, &quot;summarise changes&quot;)
+  - Subject rules: collapse the four bullets into a single rule block
+</code></pre><p>That&#39;s your structural quality score. 78 isn&#39;t bad for a hand-rolled first skill, but you can do better.</p>
+<h3>2. Let the review eval rewrite it</h3>
+<p>The optimizer runs the same review eval in a loop, applying improvements each round until it converges or hits the iteration cap:</p>
+<pre><code class="hljs language-bash">tessl skill review --optimize --max-iterations 5 ./skills/my-commit-conventions
+</code></pre><p>It&#39;ll show you each round of changes before applying them. Accept them, reject them, or use <code>--yes</code> to auto-apply. Re-run a plain review when it finishes:</p>
+<pre><code class="hljs language-bash">tessl skill review ./skills/my-commit-conventions
+<span class="hljs-comment"># Overall score: 94 / 100</span>
+</code></pre><p>That&#39;s the loop Hamza demos in front of customers: <em>&quot;good enough to exist&quot;</em> → <em>&quot;good enough to push wider&quot;</em> in under a minute, without you writing more prose.</p>
+<blockquote>
+<p><strong>What review evals can&#39;t see.</strong> They look at structure, not behaviour. A skill can score 100 / 100 on review and still produce wrong commit messages. That&#39;s what scenarios are for.</p>
+</blockquote>
+<h3>3. Generate scenarios from real commits</h3>
+<p>Scenarios are behavioural test cases: an input fixture, an instruction, and a rubric to grade the output. You can write them by hand, but the CLI can generate them from real commits in a repository — which produces far more realistic scenarios than anything you&#39;d invent.</p>
+<p>Pick a small repo with a tidy commit history. The scaffold ships one at <code>examples/sample-repo/</code>. Use the repo selector to browse:</p>
+<pre><code class="hljs language-bash">tessl repo select-commits learn-org/sample-repo --since 2026-04-01 --count 20
+</code></pre><p>Pick five or six commits with a mix of <code>feat</code>, <code>fix</code>, <code>refactor</code>, <code>chore</code>. Then generate:</p>
+<pre><code class="hljs language-bash">tessl scenario generate learn-org/sample-repo \
+  --commits abc123,def456,789aaa,bbb222,ccc333 \
+  --workspace my-workspace
+</code></pre><p>The CLI hands the request off to the server and polls until it&#39;s done. You can <code>Ctrl-C</code> to detach — runs keep going. Check status any time:</p>
+<pre><code class="hljs language-bash">tessl scenario list --mine
+tessl scenario view --last
+</code></pre><p>When it&#39;s complete, pull the scenarios down to your local <code>evals/</code> directory:</p>
+<pre><code class="hljs language-bash">tessl scenario download --last --output evals --strategy merge
+</code></pre><h3>4. Look at what got generated</h3>
+<p>Your <code>evals/</code> folder now looks like this:</p>
+<pre><code>evals/
+├── 7a8b2c1-add-csv-exporter/
+│   ├── task.md          # task brief: &quot;the user has just staged these changes...&quot;
+│   ├── criteria.json    # weighted rubric: what counts as a good answer
+│   └── scenario.json    # the fixture: repo URL, commit ref, files to exclude
+├── 4f9e0d2-fix-null-pointer/
+│   └── ...
+└── ...
+</code></pre><p>Each scenario is a self-contained test case. Open one:</p>
+<ul>
+<li><strong><code>task.md</code></strong> is what gets handed to the agent. <em>&quot;You&#39;re being asked for a commit message. Here is the staged diff…&quot;</em></li>
+<li><strong><code>criteria.json</code></strong> is the grading rubric. Each item has a weight. Example: <em>&quot;Subject uses the correct type prefix (feat/fix/refactor/...)&quot;</em> — weight 3.</li>
+<li><strong><code>scenario.json</code></strong> describes the fixture: which repo, which commit to snapshot, which files to <em>exclude</em> so the agent has to actually use the skill rather than reading the commit message that already exists.</li>
+</ul>
+<h3>5. Edit a scenario</h3>
+<p>This is where evals stop being magic and start being yours. Open <code>criteria.json</code> from one of the generated scenarios. You&#39;ll see machine-written checklist items. They&#39;re a starting point, not gospel.</p>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;items&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;type-prefix&quot;</span><span class="hljs-punctuation">,</span>  <span class="hljs-attr">&quot;weight&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">3</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Uses a valid Conventional Commits type prefix&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;imperative&quot;</span><span class="hljs-punctuation">,</span>   <span class="hljs-attr">&quot;weight&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Subject is in the imperative mood&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;length&quot;</span><span class="hljs-punctuation">,</span>       <span class="hljs-attr">&quot;weight&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Subject is ≤ 72 characters&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;no-trailing-period&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;weight&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Subject has no trailing period&quot;</span> <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span>
+</code></pre><p>Add a rule you care about. For example, <em>&quot;if the diff includes a migration, the body must flag it&quot;</em>:</p>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;flag-migrations&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;weight&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">4</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;If the diff includes a database migration, the body explicitly flags it&quot;</span> <span class="hljs-punctuation">}</span>
+</code></pre><p>Edit <code>task.md</code> if the task brief feels off. The point is to bend the scenario towards what <em>you</em> mean by a good commit message, not to ship the LLM&#39;s first guess as ground truth.</p>
+<h3>6. Run the eval</h3>
+<p>Now run all the scenarios against your skill:</p>
+<pre><code class="hljs language-bash">tessl <span class="hljs-built_in">eval</span> run ./evals/ --workspace my-workspace
+</code></pre><p>The CLI auto-detects you&#39;re running a codebase eval (because the directory contains <code>scenario.json</code> fixtures). By default it runs each scenario twice — once <strong>without</strong> your skill loaded (the <em>baseline</em>) and once <strong>with</strong>. That&#39;s how you measure whether the skill actually helps.</p>
+<p>Watch the output. When it completes, you&#39;ll get a per-scenario breakdown plus a summary:</p>
+<pre><code>Eval run cf91-...
+  18 scenarios · 2 variants each · 36 total runs
+  baseline (without-context):    62%   — agent guesses Conventional Commits some of the time
+  with-context (with skill):     91%   — skill catches the cases baseline missed
+
+  Per-rubric breakdown
+    type-prefix:           baseline 78%   with-skill 100%
+    imperative:            baseline 65%   with-skill 92%
+    flag-migrations:       baseline 11%   with-skill 88%   ← this is the rule you added
+</code></pre><p>That&#39;s the answer to <em>is this skill any good</em>. Numerically. Repeatably.</p>
+<h3>7. View results in detail</h3>
+<pre><code class="hljs language-bash">tessl <span class="hljs-built_in">eval</span> view --last
+</code></pre><p>Drills into each scenario: the model&#39;s output, the rubric scores, and where the variants diverged. If you want to compare two runs (say, before and after an edit to SKILL.md), use <code>tessl eval list</code> to find the IDs and <code>tessl eval view &lt;id&gt;</code> for each.</p>
+<p>If a run fails for transient reasons, retry it:</p>
+<pre><code class="hljs language-bash">tessl <span class="hljs-built_in">eval</span> retry --last
+</code></pre><h2>Verify it works</h2>
+<ul>
+<li><code>tessl skill review</code> returns a score in the 90s.</li>
+<li><code>evals/</code> contains a generated scenario set you&#39;ve edited by hand.</li>
+<li><code>tessl eval list --mine</code> shows at least one completed run, with a measurable lift between baseline and with-context.</li>
+<li>Your edited rubric item shows up in the per-rubric breakdown — proof your changes flowed all the way through.</li>
+</ul>
+<h2>Where to go next</h2>
+<p>You have one skill, evaluated. Most teams need more than one. <a href="/modules/04-skills-library/">Module 4 — Building a skills library</a> shows you how to group related skills into a versioned tile inside a workspace — <code>commit-conventions</code> joined by <code>pr-description</code>, <code>release-notes</code>, and friends — so consumers install the whole library and your team manages it as a unit.</p>
+
+  </div>
+  <div class="completion-area">
+    <button class="complete-btn" id="complete-btn" data-module="m3">
+      Mark module 3 as complete
+    </button>
+    <span class="complete-check" id="complete-check">Module 3 complete ✓</span>
+  </div>
+  <nav class="page-nav">
+    <a href="/m2/" class="nav-btn">&#8592; Module 2</a>
+    <a href="/m4/" class="nav-btn">Module 4 &#8594;</a>
+  </nav>
+</article>
+</main>
+<script src="/progress.js"></script>
+</body>
+</html>
